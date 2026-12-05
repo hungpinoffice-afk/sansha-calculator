@@ -20,8 +20,8 @@
   .banner{background:linear-gradient(180deg,#14100a,#0b0906);border:1px solid #3a3226;border-radius:16px;padding:30px 20px 16px;margin-bottom:16px;text-align:center;box-shadow:0 2px 18px rgba(0,0,0,.45)}
   .banner h1{font-family:"STKaiti","KaiTi","DFKai-SB","Noto Serif TC","Microsoft JhengHei",serif;font-size:44px;font-weight:900;letter-spacing:4px;line-height:1.25;
     color:transparent;background:linear-gradient(180deg,#fbe6a8 0%,#e6bd6c 52%,#c08c38 100%);-webkit-background-clip:text;background-clip:text}
-  .banner-sub{margin-top:10px;font-family:"STKaiti","KaiTi","DFKai-SB","Noto Serif TC",serif;font-size:22px;letter-spacing:4px;font-weight:700;
-    color:transparent;background:linear-gradient(180deg,#fbe6a8 0%,#e6bd6c 55%,#c08c38 100%);-webkit-background-clip:text;background-clip:text}
+  .banner-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:0 4px}
+  .banner-foot span{font-family:"STKaiti","KaiTi","DFKai-SB","Noto Serif TC",serif;font-size:15px;letter-spacing:2px;font-weight:700;color:#e3bc6d}
 
   .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 10px rgba(0,0,0,.3)}
   label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
@@ -45,6 +45,7 @@
   .sect-title{font-size:15px;color:var(--gold);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
   .sect-title .num{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:var(--gold);color:#2a2008;border-radius:50%;font-size:12px;font-weight:700}
   .lbl{font-size:13px;color:var(--sub);min-width:82px}
+  .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
   .gz{font-size:15px;font-weight:700;color:var(--gold)}
   .chip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:3px 8px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid transparent}
   .chipgroup{display:inline-flex;flex-wrap:nowrap;gap:4px;align-items:center}
@@ -76,7 +77,8 @@
     body{padding:8px 6px 16px;line-height:1.4}
     .banner{padding:10px 8px 7px;border-radius:12px;margin-bottom:8px}
     .banner h1{font-size:26px;letter-spacing:2px;line-height:1.15}
-    .banner-sub{font-size:16px;letter-spacing:2px;margin-top:6px}
+    .banner-foot{margin-top:8px;padding:0 2px}
+    .banner-foot span{font-size:12px;letter-spacing:1px}
     .card{padding:9px;border-radius:12px}
     label{font-size:10px;margin-bottom:2px}
     select{padding:7px 5px;font-size:14px;border-radius:8px}
@@ -93,6 +95,7 @@
     .sect-title{font-size:13px;margin-bottom:6px}
     .sect-title .num{width:20px;height:20px;font-size:10px}
     .lbl{font-size:11px;min-width:56px}
+    .line{gap:6px;margin:6px 0}
     .gz{font-size:13px}
     .chip{min-width:0;padding:2px 4px;font-size:12px;border-radius:6px}
     .chipgroup{gap:2px}
@@ -110,7 +113,10 @@
 <div class="wrap">
   <div class="banner">
     <h1>三　煞　山</h1>
-    <div class="banner-sub">大漢易經書院　林武樟</div>
+    <div class="banner-foot">
+      <span>大漢易經書院　林武樟</span>
+      <span>製作：SHENG　2026.12</span>
+    </div>
   </div>
 
   <div class="card">
@@ -128,9 +134,19 @@
   <div id="resultPanel">
     <div class="card">
       <div class="rhead">
-        <div class="rline"><span class="who">福主</span><span id="rBoss" class="gz-big"></span><span id="rBossSha" class="chipgroup"></span></div>
+        <div class="rline"><span class="who">福主</span><span id="rBoss" class="gz-big"></span></div>
         <div class="rline"><span class="who">流年</span><span id="rFlow" class="gz-big"></span></div>
-        <div class="rline"><span class="who">太歲</span><span id="rTaisui"></span><span class="who" style="margin-left:6px">歲破</span><span id="rSuipo"></span></div>
+      </div>
+
+      <div class="sect">
+        <div class="sect-title"><span class="num">1</span>年命三煞山</div>
+        <div class="line"><span class="lbl">三煞山</span><span id="rBossSha" class="chipgroup"></span></div>
+      </div>
+
+      <div class="sect">
+        <div class="sect-title"><span class="num">2</span>太歲方 · 歲破方</div>
+        <div class="line"><span class="lbl">太歲方</span><span id="rTaisui"></span></div>
+        <div class="line"><span class="lbl">歲破方</span><span id="rSuipo"></span></div>
       </div>
 
       <div class="sect">
@@ -145,7 +161,7 @@
         <div class="sect-title"><span class="num">4</span>二十四山方位圖</div>
         <div class="compass-wrap" id="compass"></div>
         <div class="legend">
-          <span><i class="dot" style="background:#e8554f"></i>福主三煞</span>
+          <span><i class="dot" style="background:#e8554f"></i>年命三煞山</span>
           <span><i class="dot" style="background:#ef9330"></i>流年坐三煞</span>
           <span><i class="dot" style="background:#a06ee0"></i>流年向三煞</span>
           <span><i class="dot" style="background:#f6ca3d"></i>太歲方</span>
@@ -250,7 +266,7 @@ function renderCompass(bossDz3, tz, sit5, face5, flowDz3){
     const pc=pt(a1+7.5,mid);
     label+='<text x="'+pc[0].toFixed(2)+'" y="'+pc[1].toFixed(2)+'" fill="'+txt+'" font-size="16" text-anchor="middle" dominant-baseline="middle" font-weight="800">'+name+'</text>';
   }
-  const ctxt='<text x="200" y="172" fill="#ff8f8a" font-size="14" text-anchor="middle" font-weight="700">福主煞 '+bossDz3.join('')+'</text>'+
+  const ctxt='<text x="200" y="172" fill="#ff8f8a" font-size="14" text-anchor="middle" font-weight="700">年命三煞山 '+bossDz3.join('')+'</text>'+
              '<text x="200" y="194" fill="#f6ca3d" font-size="14" text-anchor="middle" font-weight="700">太歲 '+tz+'</text>'+
              '<text x="200" y="216" fill="#a6d0ff" font-size="13" text-anchor="middle" font-weight="700">歲破 '+pz+'</text>'+
              '<text x="200" y="238" fill="#ffc178" font-size="13" text-anchor="middle">流年三煞 '+flowDz3.join('')+'</text>';
