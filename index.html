@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#12100c">
+<title>三煞山</title>
+<style>
+  :root{
+    --bg:#12100c; --panel:#1d1912; --panel2:#262118; --line:#3a3226;
+    --gold:#e3bc6d; --gold2:#f5d78e;
+    --txt:#f1ead9; --sub:#b0a184;
+    --red:#e8554f; --orange:#ef9330; --blue:#4da3ff; --yellow:#f6ca3d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,"SF Pro TC","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.6;padding:16px 14px 56px}
+  .wrap{max-width:1040px;margin:0 auto}
+
+  /* 標題橫幅 */
+  .banner{background:linear-gradient(180deg,#14100a,#0b0906);border:1px solid #3a3226;border-radius:16px;padding:30px 20px 16px;margin-bottom:16px;text-align:center;box-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .banner h1{font-family:"STKaiti","KaiTi","DFKai-SB","Noto Serif TC","Microsoft JhengHei",serif;font-size:44px;font-weight:900;letter-spacing:12px;line-height:1.25;
+    color:transparent;background:linear-gradient(180deg,#fbe6a8 0%,#e6bd6c 52%,#c08c38 100%);-webkit-background-clip:text;background-clip:text}
+  .banner-foot{display:flex;justify-content:flex-end;color:#8f9aa3;font-size:12px;letter-spacing:1px;margin-top:10px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 10px rgba(0,0,0,.3)}
+  .card h2{font-size:16px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
+  select{width:100%;padding:12px 8px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+  select:focus{outline:none;border-color:var(--gold)}
+  .input-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:12px;background:linear-gradient(180deg,#f0cd82,#d9a94e);color:#2a2008;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:3px;box-shadow:0 2px 10px rgba(217,169,78,.25)}
+  .btn:active{filter:brightness(.92)}
+  .btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line);font-weight:400;letter-spacing:0;min-height:46px;font-size:14px}
+  .btn-row{display:grid;grid-template-columns:1fr;margin-top:14px}
+  .btn-row .btn{max-width:300px;margin:0 auto}
+
+  /* 結果區 */
+  #resultPanel{display:none;margin-top:16px}
+  .rhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+  .rhead .who{font-size:14px;color:var(--sub)}
+  .rhead .gz-big{font-size:19px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-left:6px}
+  .sect{border-top:1px solid var(--line);padding:16px 0}
+  .sect:first-of-type{border-top:none}
+  .sect-title{font-size:15px;color:var(--gold);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .sect-title .num{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:var(--gold);color:#2a2008;border-radius:50%;font-size:12px;font-weight:700}
+  .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0}
+  .lbl{font-size:13px;color:var(--sub);min-width:82px}
+  .gz{font-size:15px;font-weight:700;color:var(--gold)}
+  .chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:5px 11px;border-radius:8px;font-size:16px;font-weight:700;border:1px solid transparent}
+  .chip.shred{background:rgba(232,85,79,.16);color:#ff8f8a;border-color:rgba(232,85,79,.45)}
+  .chip.sorange{background:rgba(239,147,48,.16);color:#ffc178;border-color:rgba(239,147,48,.45)}
+  .chip.sgold{background:rgba(246,202,61,.14);color:#ffd97a;border-color:rgba(246,202,61,.45)}
+  .chip.sblue{background:rgba(77,163,255,.16);color:#9ccaff;border-color:rgba(77,163,255,.45)}
+  .dir-red{color:#ff8f8a;font-weight:700}
+  .dir-orange{color:#ffc178;font-weight:700}
+  .dir-gold{color:#ffd97a;font-weight:700}
+  .dir-blue{color:#9ccaff;font-weight:700}
+  .note{font-size:12px;color:var(--sub);margin-top:6px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.tbl{width:100%;border-collapse:collapse;margin-top:6px;min-width:440px}
+  table.tbl th,table.tbl td{border:1px solid var(--line);padding:9px 10px;font-size:14px;text-align:center}
+  table.tbl th{color:var(--gold);background:rgba(227,188,109,.08);font-weight:700}
+  table.tbl td .chip{min-width:34px;padding:3px 8px;font-size:14px}
+  .compass-wrap{display:flex;justify-content:center;margin-top:8px}
+  svg{max-width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px;font-size:12px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+  /* 手機 */
+  @media(max-width:820px){
+    .banner h1{font-size:36px;letter-spacing:8px}
+    .input-row{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:520px){
+    body{padding:12px 10px 48px}
+    .banner{padding:24px 14px 14px}
+    .banner h1{font-size:32px;letter-spacing:6px}
+    .input-row{grid-template-columns:repeat(2,1fr);gap:8px}
+    .card{padding:14px;border-radius:14px}
+    .lbl{min-width:70px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 標題橫幅 -->
+  <div class="banner">
+    <h1>三煞山</h1>
+    <div class="banner-foot">
+      <span>製作：SHENG　2026.12</span>
+    </div>
+  </div>
+
+  <!-- 輸入區 -->
+  <div class="card">
+    <div class="input-row">
+      <div><label>福主出生年</label><select id="birthYear"></select></div>
+      <div><label>流年 年</label><select id="selYear"></select></div>
+      <div><label>月</label><select id="selMonth"></select></div>
+      <div><label>日</label><select id="selDay"></select></div>
+      <div><label>時辰</label><select id="selHour"></select></div>
+      <div><button class="btn ghost" onclick="setNow()">⏱ 現在時間</button></div>
+    </div>
+    <div class="btn-row"><button class="btn" onclick="calc()">計 算</button></div>
+  </div>
+
+  <!-- 結果區 -->
+  <div id="resultPanel">
+    <div class="card">
+      <div class="rhead">
+        <div class="who">福主 <span id="rBoss" class="gz-big"></span></div>
+        <div class="who">流年 <span id="rFlow" class="gz-big"></span></div>
+      </div>
+
+      <div class="sect">
+        <div class="sect-title"><span class="num">1</span>福主年命三煞山</div>
+        <div class="line"><span class="lbl">三煞山</span><span id="rBossSha"></span></div>
+      </div>
+
+      <div class="sect">
+        <div class="sect-title"><span class="num">2</span>太歲方 · 歲破方</div>
+        <div class="line"><span class="lbl">太歲方</span><span id="rTaisui"></span></div>
+        <div class="line"><span class="lbl">歲破方</span><span id="rSuipo"></span></div>
+      </div>
+
+      <div class="sect">
+        <div class="sect-title"><span class="num">3</span>流年月日時三煞山</div>
+        <div class="table-scroll">
+          <table class="tbl">
+            <thead><tr><th style="width:18%">項目</th><th style="width:16%">干支</th><th style="width:33%">坐三煞山</th><th style="width:33%">向三煞山</th></tr></thead>
+            <tbody id="rTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sect">
+        <div class="sect-title"><span class="num">4</span>二十四山方位圖</div>
+        <div class="compass-wrap" id="compass"></div>
+        <div class="legend">
+          <span><i class="dot" style="background:#e8554f"></i>坐三煞山</span>
+          <span><i class="dot" style="background:#ef9330"></i>向三煞山</span>
+          <span><i class="dot" style="background:#f6ca3d"></i>太歲方</span>
+          <span><i class="dot" style="background:#4da3ff"></i>歲破方</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TG=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const DZ=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const SX=['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
+const M24=['子','癸','丑','艮','寅','甲','卯','乙','辰','巽','巳','丙','午','丁','未','坤','申','庚','酉','辛','戌','乾','亥','壬'];
+function mod(n,m){return ((n%m)+m)%m;}
+
+const HEJU={'申':'子','子':'子','辰':'子','寅':'午','午':'午','戌':'午','巳':'酉','酉':'酉','丑':'酉','亥':'卯','卯':'卯','未':'卯'};
+const SANFANG={
+  '子':{dz3:['巳','午','未'],sit5:['巳','丙','午','丁','未'],face5:['亥','壬','子','癸','丑'],dirName:'南方',faceDir:'北方',ju:'申子辰水局'},
+  '午':{dz3:['亥','子','丑'],sit5:['亥','壬','子','癸','丑'],face5:['巳','丙','午','丁','未'],dirName:'北方',faceDir:'南方',ju:'寅午戌火局'},
+  '酉':{dz3:['寅','卯','辰'],sit5:['寅','甲','卯','乙','辰'],face5:['申','庚','酉','辛','戌'],dirName:'東方',faceDir:'西方',ju:'巳酉丑金局'},
+  '卯':{dz3:['申','酉','戌'],sit5:['申','庚','酉','辛','戌'],face5:['寅','甲','卯','乙','辰'],dirName:'西方',faceDir:'東方',ju:'亥卯未木局'},
+};
+const GONG={
+  '子':{dir:'正北'},'丑':{dir:'東北'},'寅':{dir:'東北'},'卯':{dir:'正東'},'辰':{dir:'東南'},'巳':{dir:'東南'},
+  '午':{dir:'正南'},'未':{dir:'西南'},'申':{dir:'西南'},'酉':{dir:'正西'},'戌':{dir:'西北'},'亥':{dir:'西北'},
+};
+const CHONG={'子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳'};
+
+function yearGZ(y,m,d){let cy=y;if(m<2||(m===2&&d<4))cy=y-1;return {gan:TG[mod(cy-4,10)],zhi:DZ[mod(cy-4,12)],gi:mod(cy-4,10),zi:mod(cy-4,12)};}
+function jdn(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;}
+function dayGZ(y,m,d){const j=jdn(y,m,d);return {gan:TG[mod(j+9,10)],zhi:DZ[mod(j+1,12)],gi:mod(j+9,10),zi:mod(j+1,12)};}
+const JQ=[[1,6,'丑'],[2,4,'寅'],[3,6,'卯'],[4,5,'辰'],[5,6,'巳'],[6,6,'午'],[7,7,'未'],[8,8,'申'],[9,8,'酉'],[10,8,'戌'],[11,7,'亥'],[12,7,'子']];
+function monthZhi(y,m,d){const md=m*100+d;let z='子';for(let i=JQ.length-1;i>=0;i--){if(md>=JQ[i][0]*100+JQ[i][1]){z=JQ[i][2];break;}}return z;}
+function monthGan(yGi,zhi){const yin=[2,4,6,8,0][yGi%5];return TG[mod(yin+(DZ.indexOf(zhi)-2),10)];}
+function hourZhi(h){if(h>=23||h<1)return '子';return DZ[Math.floor((h+1)/2)%12];}
+function hourGan(dGi,zhi){const zi=[0,2,4,6,8][dGi%5];return TG[mod(zi+DZ.indexOf(zhi),10)];}
+function sanSha(zhi){return SANFANG[HEJU[zhi]];}
+function chip(arr,cls){return arr.map(s=>'<span class="chip '+cls+'">'+s+'山</span>').join('');}
+
+function calc(){
+  const by=parseInt(document.getElementById('birthYear').value,10);
+  const y=parseInt(document.getElementById('selYear').value,10);
+  const m=parseInt(document.getElementById('selMonth').value,10);
+  const d=parseInt(document.getElementById('selDay').value,10);
+  const h=parseInt(document.getElementById('selHour').value,10);
+
+  const bGz=yearGZ(by,6,1);
+  const ygz=yearGZ(y,m,d);
+  const mgz={gan:monthGan(ygz.gi,monthZhi(y,m,d)),zhi:monthZhi(y,m,d)};
+  const dgz=dayGZ(y,m,d);
+  const hgz={gan:hourGan(dgz.gi,hourZhi(h)),zhi:hourZhi(h)};
+
+  const bf=sanSha(bGz.zhi);
+  document.getElementById('rBoss').textContent=by+'年 '+bGz.gan+bGz.zhi+'年 · 屬'+SX[bGz.zi];
+  document.getElementById('rBossSha').innerHTML=chip(bf.dz3,'shred');
+
+  const tz=ygz.zhi,pz=CHONG[tz],tg=GONG[tz],pg=GONG[pz];
+  document.getElementById('rTaisui').innerHTML='<span class="chip sgold">'+tz+'山</span><span class="dir-gold">'+tg.dir+'</span>';
+  document.getElementById('rSuipo').innerHTML='<span class="chip sblue">'+pz+'山</span><span class="dir-blue">'+pg.dir+'</span>';
+
+  document.getElementById('rFlow').textContent=ygz.gan+ygz.zhi+'年 '+mgz.gan+mgz.zhi+'月 '+dgz.gan+dgz.zhi+'日 '+hgz.gan+hgz.zhi+'時';
+
+  const rows=[
+    ['流年',ygz.gan+ygz.zhi+'年',ygz.zhi],
+    ['流月',mgz.gan+mgz.zhi+'月',mgz.zhi],
+    ['流日',dgz.gan+dgz.zhi+'日',dgz.zhi],
+    ['流時',hgz.gan+hgz.zhi+'時',hgz.zhi],
+  ];
+  let html='';
+  rows.forEach(r=>{
+    const f=sanSha(r[2]);
+    html+='<tr><td><b>'+r[0]+'</b></td><td class="gz">'+r[1]+'</td>'+
+      '<td>'+chip(f.sit5,'shred')+'<div class="note" style="margin-top:4px"><span class="dir-red">'+f.dirName+'</span></div></td>'+
+      '<td>'+chip(f.face5,'sorange')+'<div class="note" style="margin-top:4px"><span class="dir-orange">'+f.faceDir+'</span></div></td></tr>';
+  });
+  document.getElementById('rTable').innerHTML=html;
+
+  renderCompass(tz);
+  document.getElementById('resultPanel').style.display='block';
+  document.getElementById('resultPanel').scrollIntoView({behavior:'smooth'});
+}
+
+function renderCompass(taisuiZhi){
+  const f=sanSha(taisuiZhi),sit=f.sit5,face=f.face5;
+  const tz=taisuiZhi,pz=CHONG[tz];
+  const cx=200,cy=200,R=168,r=122,mid=145;
+  function pt(a,rad){const rd=a*Math.PI/180;return [cx+rad*Math.sin(rd),cy-rad*Math.cos(rd)];}
+  let seg='',label='';
+  for(let i=0;i<24;i++){
+    const name=M24[i];
+    const a1=i*15+180,a2=a1+15;
+    let fill='#28241c',stroke='#3a3226',txt='#9d8f74';
+    if(name===tz){fill='#f6ca3d';stroke='#ffe27a';txt='#3a2d00';}
+    else if(name===pz){fill='#4da3ff';stroke='#a6d0ff';txt='#06224a';}
+    else if(sit.includes(name)){fill='#e8554f';stroke='#ff8a80';txt='#fff';}
+    else if(face.includes(name)){fill='#ef9330';stroke='#ffc178';txt='#3a2200';}
+    const p1=pt(a1,R),p2=pt(a2,R),p3=pt(a1,r),p4=pt(a2,r);
+    seg+='<path d="M '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' A '+R+' '+R+' 0 0 1 '+p2[0].toFixed(2)+' '+p2[1].toFixed(2)+' L '+p4[0].toFixed(2)+' '+p4[1].toFixed(2)+' A '+r+' '+r+' 0 0 0 '+p3[0].toFixed(2)+' '+p3[1].toFixed(2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1"/>';
+    const pc=pt(a1+7.5,mid);
+    label+='<text x="'+pc[0].toFixed(2)+'" y="'+pc[1].toFixed(2)+'" fill="'+txt+'" font-size="15" text-anchor="middle" dominant-baseline="middle" font-weight="800">'+name+'</text>';
+  }
+  const ctxt='<text x="200" y="182" fill="#f6ca3d" font-size="15" text-anchor="middle" font-weight="700">太歲 '+tz+'</text>'+
+             '<text x="200" y="208" fill="#a6d0ff" font-size="14" text-anchor="middle" font-weight="700">歲破 '+pz+'</text>'+
+             '<text x="200" y="234" fill="#ff8a80" font-size="13" text-anchor="middle">三煞 '+f.dz3.join('')+'</text>';
+  document.getElementById('compass').innerHTML=
+    '<svg viewBox="0 0 400 400" width="380">'+
+    '<circle cx="200" cy="200" r="'+R+'" fill="#14110c"/>'+
+    '<circle cx="200" cy="200" r="'+r+'" fill="#14110c" stroke="#3a3226"/>'+
+    seg+label+ctxt+'</svg>';
+}
+
+function setNow(){
+  const n=new Date();
+  document.getElementById('selYear').value=n.getFullYear();
+  document.getElementById('selMonth').value=n.getMonth()+1;
+  updateDays();
+  document.getElementById('selDay').value=n.getDate();
+  document.getElementById('selHour').value=hourStart(n.getHours());
+}
+function hourStart(h){if(h>=23||h<1)return 0;return Math.floor((h-1)/2)*2+1;}
+const HOUR_OPTS=[[0,'子時 23:00–00:59'],[1,'丑時 01:00–02:59'],[3,'寅時 03:00–04:59'],[5,'卯時 05:00–06:59'],[7,'辰時 07:00–08:59'],[9,'巳時 09:00–10:59'],[11,'午時 11:00–12:59'],[13,'未時 13:00–14:59'],[15,'申時 15:00–16:59'],[17,'酉時 17:00–18:59'],[19,'戌時 19:00–20:59'],[21,'亥時 21:00–22:59']];
+
+function updateDays(){
+  const y=parseInt(document.getElementById('selYear').value,10);
+  const m=parseInt(document.getElementById('selMonth').value,10);
+  const dim=new Date(y,m,0).getDate();
+  const cur=document.getElementById('selDay').value;
+  const sel=document.getElementById('selDay');
+  sel.innerHTML='';
+  for(let i=1;i<=dim;i++){const o=document.createElement('option');o.value=i;o.textContent=i+' 日';sel.appendChild(o);}
+  if(cur&&cur<=dim)sel.value=cur;
+}
+
+function init(){
+  const now=new Date();
+  const by=document.getElementById('birthYear'),sy=document.getElementById('selYear');
+  const sm=document.getElementById('selMonth'),sh=document.getElementById('selHour');
+  for(let i=1920;i<=2100;i++){
+    const o1=document.createElement('option');o1.value=i;o1.textContent=i+' 年';by.appendChild(o1);
+    const o2=document.createElement('option');o2.value=i;o2.textContent=i+' 年';sy.appendChild(o2);
+  }
+  by.value=1975; sy.value=now.getFullYear();
+  for(let i=1;i<=12;i++){const o=document.createElement('option');o.value=i;o.textContent=i+' 月';sm.appendChild(o);}
+  sm.value=now.getMonth()+1;
+  HOUR_OPTS.forEach(p=>{const o=document.createElement('option');o.value=p[0];o.textContent=p[1];sh.appendChild(o);});
+  updateDays();
+  document.getElementById('selDay').value=now.getDate();
+  sh.value=hourStart(now.getHours());
+
+  document.getElementById('selYear').addEventListener('change',function(){updateDays();});
+  document.getElementById('selMonth').addEventListener('change',function(){updateDays();});
+}
+init();
+</script>
+</body>
+</html>
